@@ -157,4 +157,16 @@ public class OrderingApp implements Discountable {
         System.out.println("===============================================");
     }
 
+    private int findItemIndex(String code) {
+        for (int i = 0; i < menuItems.length; i++) {
+            if (menuItems[i].getCode().equalsIgnoreCase(code)) return i;
+        }
+        return -1;
+    }
+
+    @Override
+    public double applyDiscount(double amount) {
+        return amount * DISCOUNT_RATE;
+    }
+
 }
