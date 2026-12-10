@@ -97,6 +97,14 @@ public class OrderingApp implements Discountable {
             return;
         }
 
+        printOrderPreview(quantities);
+        String confirm = readText("Confirm this order? (Y/N): ").trim();
+        if (!confirm.equalsIgnoreCase("Y")) {
+            // A canceled order does not change stock.
+            System.out.println("Order canceled. Stock has not been changed.");
+            return;
+        }
+
     private void printOrderPreview(int[] quantities) {
         System.out.println("\nORDER SUMMARY");
         for (int i = 0; i < quantities.length; i++) {
