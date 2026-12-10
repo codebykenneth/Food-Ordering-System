@@ -15,4 +15,36 @@ public class OrderingApp implements Discountable {
         new Drink("D03", "Soft Drink", 30.00, 20)
     };
 
+    public static void main(String[] args) {
+        new OrderingApp().run();
+    }
+
+    private void run() {
+        boolean running = true;
+        while (running) {
+            displayMainMenu();
+            int choice = readInt("Enter your choice: ");
+            switch (choice) {
+                case 1: displayMenu(); break;
+                case 2: placeOrder(); break;
+                case 0:
+                    running = false;
+                    System.out.println("Thank you for using the Food Ordering System!");
+                    break;
+                default:
+                    System.out.println("Invalid menu option. Please choose 0, 1, or 2.");
+            }
+        }
+        scanner.close();
+    }
+
+    private void displayMainMenu() {
+        System.out.println("\n========================================");
+        System.out.println("          FOOD ORDERING SYSTEM");
+        System.out.println("========================================");
+        System.out.println("[1] View Menu");
+        System.out.println("[2] Place Order");
+        System.out.println("[0] Exit");
+    }
+
 }
