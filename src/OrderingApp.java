@@ -47,4 +47,15 @@ public class OrderingApp implements Discountable {
         System.out.println("[0] Exit");
     }
 
+    private void displayMenu() {
+        System.out.printf("%-6s %-20s %-10s %12s %8s%n",
+                "Code", "Item", "Category", "Price (PHP)", "Stock");
+        for (MenuItem item : menuItems) {
+            // Java calls the correct getCategory() for each actual item type.
+            System.out.printf("%-6s %-20s %-10s %12.2f %8d%n",
+                    item.getCode(), item.getName(), item.getCategory(),
+                    item.getPrice(), item.getStock());
+        }
+    }
+
 }
