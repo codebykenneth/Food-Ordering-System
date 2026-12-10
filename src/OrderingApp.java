@@ -97,4 +97,15 @@ public class OrderingApp implements Discountable {
             return;
         }
 
+    private void printOrderPreview(int[] quantities) {
+        System.out.println("\nORDER SUMMARY");
+        for (int i = 0; i < quantities.length; i++) {
+            if (quantities[i] > 0) {
+                System.out.printf("%-20s %5d %12.2f%n",
+                        menuItems[i].getName(), quantities[i],
+                        menuItems[i].computePrice(quantities[i]));
+            }
+        }
+    }
+
 }
