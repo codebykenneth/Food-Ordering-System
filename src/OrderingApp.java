@@ -138,6 +138,23 @@ public class OrderingApp implements Discountable {
         for (int i = 0; i < quantities.length; i++) {
             if (quantities[i] > 0) menuItems[i].reduceStock(quantities[i]);
         }
+        printReceipt(quantities, subtotal, discount, total);
+    }
+
+    private void printReceipt(int[] quantities, double subtotal,
+                              double discount, double total) {
+        System.out.println("\n================ FOOD RECEIPT ================");
+        for (int i = 0; i < quantities.length; i++) {
+            if (quantities[i] > 0) {
+                System.out.printf("%-20s %5d %12.2f%n",
+                        menuItems[i].getName(), quantities[i],
+                        menuItems[i].computePrice(quantities[i]));
+            }
+        }
+        System.out.printf("Subtotal:       PHP %10.2f%n", subtotal);
+        System.out.printf("Discount:       PHP %10.2f%n", discount);
+        System.out.printf("TOTAL:          PHP %10.2f%n", total);
+        System.out.println("===============================================");
     }
 
 }
