@@ -58,4 +58,43 @@ public class OrderingApp implements Discountable {
         }
     }
 
+    private void placeOrder() {
+        int[] quantities = new int[menuItems.length];
+        boolean hasItems = false;
+        displayMenu();
+        System.out.println("Enter item codes. Enter 0 when finished.");
+
+        while (true) {
+            String code = readText("Item code (or 0 to finish): ").trim();
+            if (code.equals("0")) break;
+
+            int index = findItemIndex(code);
+            if (index == -1) {
+                System.out.println("Item code not found. Please try again.");
+                continue;
+            }
+
+            MenuItem selected = menuItems[index];
+            int quantity = readInt("Quantity for " + selected.getName() + ": ");
+            if (quantity < 1) {
+                System.out.println("Quantity must be at least 1.");
+                continue;
+            }
+
+            int combined = quantities[index] + quantity;
+            if (combined > selected.getStock()) {
+                System.out.println("Not enough stock. Available: " + selected.getStock());
+                continue;
+            }
+
+            quantities[index] = combined;
+            hasItems = true;
+            System.out.println(selected.getName() + " added.");
+        }
+
+        if (!hasItems) {
+            System.out.println("Your order is empty. No transaction was made.");
+            return;
+        }
+
 }
