@@ -169,4 +169,29 @@ public class OrderingApp implements Discountable {
         return amount * DISCOUNT_RATE;
     }
 
+    private int readInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException ex) {
+                System.out.println("Invalid input. Please enter a whole number.");
+            }
+        }
+    }
+
+    private String readText(String prompt) {
+        System.out.print(prompt);
+        return scanner.nextLine();
+    }
+
+    private boolean readYesNo(String prompt) {
+        while (true) {
+            String answer = readText(prompt).trim();
+            if (answer.equalsIgnoreCase("Y")) return true;
+            if (answer.equalsIgnoreCase("N")) return false;
+            System.out.println("Please enter Y or N.");
+        }
+    }
+
 }
