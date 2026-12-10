@@ -104,6 +104,10 @@ public class OrderingApp implements Discountable {
             System.out.println("Order canceled. Stock has not been changed.");
             return;
         }
+        
+        boolean qualifies = readYesNo("Does the customer qualify for a 10% discount? (Y/N): ");
+        completeOrder(quantities, qualifies);
+    }
 
     private void printOrderPreview(int[] quantities) {
         System.out.println("\nORDER SUMMARY");
@@ -113,6 +117,26 @@ public class OrderingApp implements Discountable {
                         menuItems[i].getName(), quantities[i],
                         menuItems[i].computePrice(quantities[i]));
             }
+        }
+    }
+
+    private void completeOrder(int[] quantities, boolean qualifies) {
+        double subtotal = 0.0;
+        for (int i = 0; i < quantities.length; i++) {
+            if (quantities[i] > 0)
+                subtotal += menuItems[i].computePrice(quantities[i]);
+        }
+
+        double discount = 0.0;
+        if (qualifies) {
+            Discountable discountService = this;
+            discount = discountService.applyDiscount(subtotal);
+        }
+
+        double total = subtotal - discount;
+
+        for (int i = 0; i < quantities.length; i++) {
+            if (quantities[i] > 0) menuItems[i].reduceStock(quantities[i]);
         }
     }
 
