@@ -20,22 +20,22 @@ public class OrderingApp implements Discountable {
     }
 
     private void run() {
-        boolean running = true;
-        while (running) {
-            displayMainMenu();
-            int choice = readInt("Enter your choice: ");
-            switch (choice) {
-                case 1: displayMenu(); break;
-                case 2: placeOrder(); break;
-                case 0:
-                    running = false;
-                    System.out.println("Thank you for using the Food Ordering System!");
-                    break;
-                default:
-                    System.out.println("Invalid menu option. Please choose 0, 1, or 2.");
+        try (scanner) {
+            boolean running = true;
+            while (running) {
+                displayMainMenu();
+                int choice = readInt("Enter your choice: ");
+                switch (choice) {
+                    case 1 -> displayMenu();
+                    case 2 -> placeOrder();
+                    case 0 -> {
+                        running = false;
+                        System.out.println("Thank you for using the Food Ordering System!");
+                    }
+                    default -> System.out.println("Invalid menu option. Please choose 0, 1, or 2.");
+                }
             }
         }
-        scanner.close();
     }
 
     private void displayMainMenu() {
@@ -104,7 +104,7 @@ public class OrderingApp implements Discountable {
             System.out.println("Order canceled. Stock has not been changed.");
             return;
         }
-        
+
         boolean qualifies = readYesNo("Does the customer qualify for a 10% discount? (Y/N): ");
         completeOrder(quantities, qualifies);
     }
@@ -193,5 +193,4 @@ public class OrderingApp implements Discountable {
             System.out.println("Please enter Y or N.");
         }
     }
-
 }

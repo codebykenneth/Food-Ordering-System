@@ -28,5 +28,4 @@ The Food Ordering System is a Java console-based application that allows users t
 - Calculate order totals
 - Apply discounts
 - Generate receipts
-- Manage item stock
-    
+- Manage item stock.
